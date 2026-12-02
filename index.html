@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1980년 5월, 열흘의 기억 — 구술사와 사료로 만나는 5·18 민주화운동</title>
+  <title>1980년 5월, 열흘의 기억 — 사료로 만나는 5·18 민주화운동 인터랙티브 연표</title>
   <style>
     :root {
-      --header-bg: #1e3a53;
-      --header-deep: #15293b;
-      --page-bg: #f4eee1;
+      --header-bg: #172e44;
+      --header-deep: #0f1f2e;
+      --page-bg: #f3ede0;
       --card-bg: #ffffff;
-      --accent-wine: #882233;
-      --accent-wine-hover: #6f1928;
-      --accent-wine-soft: #fdf2f4;
-      --text-main: #1f2937;
-      --text-muted: #5b6472;
-      --border-color: #d6dce5;
-      --border-soft: #e7ebf0;
+      --accent-wine: #881d30;
+      --accent-wine-hover: #6c1424;
+      --accent-wine-soft: #fff1f3;
+      --text-main: #111827;
+      --text-body: #1f2937;
+      --text-muted: #4b5563;
+      --border-color: #cbd5e1;
+      --border-strong: #94a3b8;
+      --border-soft: #e2e8f0;
     }
 
     * {
@@ -28,8 +30,9 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background-color: var(--page-bg);
-      color: var(--text-main);
-      line-height: 1.65;
+      color: var(--text-body);
+      font-size: 15.5px;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -37,8 +40,8 @@
     .top-header {
       background: linear-gradient(160deg, var(--header-bg) 0%, var(--header-deep) 100%);
       color: #ffffff;
-      padding: 48px 24px 52px 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 46px 24px 54px 24px;
+      border-bottom: 3px solid var(--accent-wine);
     }
 
     .header-inner {
@@ -46,46 +49,64 @@
       margin: 0 auto;
     }
 
+    .header-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
     .header-category {
-      display: inline-block;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: -0.2px;
-      margin-bottom: 12px;
-      color: #cbd5e1;
+      color: #e2e8f0;
+    }
+
+    .header-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 11px;
+      border-radius: 7px;
+      letter-spacing: -0.2px;
     }
 
     .header-title {
-      font-size: 35px;
+      font-size: 36px;
       font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: -0.9px;
+      line-height: 1.25;
+      letter-spacing: -0.8px;
       margin-bottom: 14px;
       color: #ffffff;
     }
 
     .header-desc {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 400;
-      color: #e2e8f0;
-      line-height: 1.6;
+      color: #f1f5f9;
+      line-height: 1.65;
       word-break: keep-all;
     }
 
     /* 2. 메인 컨테이너 */
     .main-container {
       max-width: 980px;
-      margin: -24px auto 64px auto;
+      margin: -26px auto 68px auto;
       padding: 0 16px;
     }
 
     /* 3. 컨트롤 패널 (검색 및 날짜 선택 바) */
     .control-card {
       background: var(--card-bg);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      padding: 20px 22px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
       margin-bottom: 24px;
     }
 
@@ -93,30 +114,34 @@
       display: flex;
       gap: 10px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .search-input-wrap {
-      flex: 1 1 300px;
+      flex: 1 1 320px;
     }
 
     .search-input {
       width: 100%;
-      height: 42px;
-      padding: 0 14px;
-      font-size: 14px;
+      height: 44px;
+      padding: 0 15px;
+      font-size: 14.5px;
       color: var(--text-main);
       background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .search-input::placeholder {
+      color: #6b7280;
+    }
+
     .search-input:focus {
       border-color: var(--header-bg);
-      box-shadow: 0 0 0 3px rgba(30, 58, 83, 0.12);
+      box-shadow: 0 0 0 3px rgba(23, 46, 68, 0.14);
     }
 
     .btn-actions {
@@ -126,23 +151,23 @@
     }
 
     .btn-action {
-      height: 42px;
-      padding: 0 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
+      height: 44px;
+      padding: 0 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1f2937;
       background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn-action:hover {
-      background: #eef2f6;
-      color: #0f172a;
-      border-color: #b8c2d0;
+      background: #e2e8f0;
+      color: #111827;
+      border-color: var(--border-strong);
     }
 
     .btn-action.is-selected {
@@ -154,50 +179,50 @@
     /* 4. 날짜 버튼 바 (17일 토 ~ 27일 화) */
     .date-row {
       display: grid;
-      grid-template-columns: repeat(11, minmax(62px, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(11, minmax(64px, 1fr));
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding-bottom: 3px;
     }
 
     .date-btn {
-      min-width: 62px;
-      height: 54px;
+      min-width: 64px;
+      height: 58px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-      color: #334155;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      color: #1f2937;
     }
 
     .date-btn .d-num {
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       line-height: 1.25;
     }
 
     .date-btn .d-day {
-      font-size: 11px;
+      font-size: 12px;
       margin-top: 2px;
-      color: #64748b;
-      font-weight: 500;
+      color: #4b5563;
+      font-weight: 600;
     }
 
     .date-btn:hover {
-      background: #f8fafc;
-      border-color: #94a3b8;
+      background: #f1f5f9;
+      border-color: var(--border-strong);
     }
 
     .date-btn.active {
       background-color: var(--accent-wine);
       border-color: var(--accent-wine);
       color: #ffffff;
-      box-shadow: 0 3px 8px rgba(136, 34, 51, 0.22);
+      box-shadow: 0 4px 10px rgba(136, 29, 48, 0.25);
     }
 
     .date-btn.active:hover {
@@ -214,40 +239,42 @@
       display: none;
       background: #ffffff;
       border: 1px solid var(--border-color);
-      border-left: 4px solid var(--accent-wine);
-      padding: 11px 16px;
+      border-left: 5px solid var(--accent-wine);
+      padding: 12px 16px;
       border-radius: 10px;
-      font-size: 13.5px;
-      color: #374151;
+      font-size: 14px;
+      color: var(--text-main);
       margin-bottom: 20px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    /* 6. 시(詩) 인용 카드 — 기울임 없이 선명한 정체(normal)로 표시 */
+    /* 6. 시(詩) 인용 카드 — 선명한 정체(normal) 및 높은 명도 대비 */
     .poem-section {
-      background: #fcfaf6;
-      border: 1px solid #e6dfd3;
-      border-left: 4px solid var(--accent-wine);
+      background: #fffdf9;
+      border: 1.5px solid #dfd5c5;
+      border-left: 5px solid var(--accent-wine);
       border-radius: 12px;
-      padding: 20px 24px;
+      padding: 22px 26px;
       margin-bottom: 24px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
     .poem-header {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 800;
       color: var(--accent-wine);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ede4d6;
       font-style: normal;
       letter-spacing: -0.2px;
     }
 
     .poem-text {
-      font-size: 15px;
-      font-weight: 400;
-      color: #1f2937;
-      line-height: 1.9;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #111827;
+      line-height: 1.95;
       font-style: normal;
       white-space: pre-line;
       word-break: keep-all;
@@ -257,11 +284,11 @@
     /* 7. 날짜별 타임라인 본문 */
     .timeline-day {
       background: var(--card-bg);
-      border: 1px solid var(--border-soft);
+      border: 1.5px solid var(--border-color);
       border-radius: 14px;
-      padding: 24px 26px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05);
     }
 
     .day-heading {
@@ -270,166 +297,182 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .day-main-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
-      color: #111827;
+      color: #0f172a;
       letter-spacing: -0.4px;
     }
 
     .day-main-weather {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
       margin-left: 6px;
     }
 
     .phase-tag {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 10px;
-      background: #f1f5f9;
-      color: #334155;
+      padding: 5px 12px;
+      background: #e2e8f0;
+      color: #1e293b;
       border-radius: 999px;
     }
 
     .phase-tag.is-critical {
       background: #fee2e2;
       color: #991b1b;
+      border: 1px solid #fca5a5;
     }
 
     .time-events {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 16px;
     }
 
     .time-event-row {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .time-event-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .event-timestamp {
-      flex: 0 0 62px;
-      font-size: 14px;
-      font-weight: 700;
+      flex: 0 0 64px;
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--accent-wine);
-      padding-top: 2px;
+      background: var(--accent-wine-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 7px;
+      text-align: center;
+      padding: 2px 6px;
       font-variant-numeric: tabular-nums;
     }
 
     .event-detail {
       flex: 1;
-      font-size: 14.5px;
-      color: #1f2937;
-      line-height: 1.65;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #111827;
+      line-height: 1.72;
       word-break: keep-all;
     }
 
     .event-badge {
       display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 1px 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #991b1b;
+      color: #ffffff;
+      padding: 2px 8px;
       border-radius: 5px;
-      margin-right: 6px;
+      margin-right: 7px;
       vertical-align: middle;
+      letter-spacing: -0.2px;
     }
 
     /* 도청 최후의 가두방송 하이라이트 박스 */
     .broadcast-box {
-      margin-top: 10px;
-      padding: 15px 18px;
+      margin-top: 12px;
+      padding: 16px 20px;
       background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      border: 1px solid #fecdd3;
-      border-left: 4px solid #e11d48;
+      border: 1.5px solid #fda4af;
+      border-left: 5px solid #be123c;
       border-radius: 0 10px 10px 0;
-      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.08);
+      box-shadow: 0 3px 10px rgba(190, 18, 60, 0.09);
     }
 
     .broadcast-label {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
-      color: #be123c;
+      color: #9f1239;
       letter-spacing: -0.2px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .broadcast-label::before {
       content: "";
       display: inline-block;
-      width: 8px;
-      height: 8px;
-      background-color: #e11d48;
+      width: 9px;
+      height: 9px;
+      background-color: #be123c;
       border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.24);
+      box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.22);
     }
 
     .broadcast-quote {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
-      color: #9f1239;
-      line-height: 1.75;
+      color: #881337;
+      line-height: 1.8;
       letter-spacing: -0.2px;
       word-break: keep-all;
       font-style: normal;
     }
 
     .broadcast-quote .highlight-remember {
-      color: #9f1239;
-      background: rgba(254, 205, 211, 0.75);
-      padding: 1px 5px;
-      border-radius: 4px;
+      color: #ffffff;
+      background: #be123c;
+      padding: 2px 7px;
+      border-radius: 5px;
       font-weight: 800;
     }
 
     .broadcast-speaker-tag {
-      margin-top: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #be123c;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9f1239;
       text-align: right;
     }
 
     /* 구술사료 상자 */
     .oral-history-box {
-      margin-top: 10px;
-      padding: 14px 16px;
-      background: #fcf9f2;
-      border: 1px solid #f2e6cf;
-      border-left: 3px solid #d97706;
+      margin-top: 12px;
+      padding: 16px 18px;
+      background: #fefaf0;
+      border: 1.5px solid #e8d8b5;
+      border-left: 4px solid #b45309;
       border-radius: 0 8px 8px 0;
-      font-size: 13.5px;
-      color: #4b2e05;
-      line-height: 1.7;
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #1f2937;
+      line-height: 1.78;
       word-break: keep-all;
       font-style: normal;
     }
 
     .oral-history-author {
-      margin-top: 8px;
+      margin-top: 10px;
       text-align: right;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       color: #92400e;
     }
 
     mark {
-      background-color: #fef08a;
-      color: #111827;
-      padding: 1px 2px;
-      border-radius: 2px;
+      background-color: #fde047;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 1px 3px;
+      border-radius: 3px;
     }
 
     @media (max-width: 768px) {
@@ -441,10 +484,11 @@
       }
       .time-event-row {
         flex-direction: column;
-        gap: 4px;
+        gap: 6px;
       }
       .event-timestamp {
         flex: none;
+        display: inline-block;
       }
     }
 
@@ -452,18 +496,21 @@
     @media print {
       body {
         background: #ffffff;
+        font-size: 13pt;
       }
       .top-header {
         background: none;
         color: #000000;
-        padding: 0 0 16px 0;
+        padding: 0 0 14px 0;
         border-bottom: 2px solid #000000;
       }
-      .header-desc, .header-category, .header-title {
+      .header-desc, .header-category, .header-title, .header-author {
         color: #000000;
+        background: none;
+        border: none;
       }
       .main-container {
-        margin: 16px auto;
+        margin: 14px auto;
         padding: 0;
       }
       .control-card, .search-alert {
@@ -471,37 +518,57 @@
       }
       .timeline-day {
         border: none;
-        border-bottom: 1px solid #cbd5e1;
+        border-bottom: 1px solid #94a3b8;
         box-shadow: none;
         border-radius: 0;
         padding: 14px 0;
         page-break-inside: avoid;
       }
+      .time-event-row {
+        border-bottom: none;
+        padding-bottom: 8px;
+      }
+      .event-timestamp {
+        background: none;
+        border: none;
+        color: #000000;
+        text-align: left;
+        padding: 0;
+      }
+      .event-badge {
+        background: #e5e7eb;
+        color: #000000;
+      }
       .poem-section {
         background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-left: 3px solid #000000;
+        border: 1px solid #94a3b8;
+        border-left: 4px solid #000000;
         box-shadow: none;
         page-break-inside: avoid;
       }
       .broadcast-box {
         background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-left: 3px solid #000000;
+        border: 1px solid #94a3b8;
+        border-left: 4px solid #000000;
         box-shadow: none;
       }
-      .broadcast-quote {
+      .broadcast-quote, .broadcast-quote .highlight-remember {
         color: #000000;
+        background: none;
       }
     }
   </style>
+</head>
 </head>
 <body>
 
   <!-- 1. 상단 헤더 섹션 -->
   <header class="top-header">
     <div class="header-inner">
-      <div class="header-category">구술사와 사료로 만나는 5·18 민주화운동</div>
+      <div class="header-top-bar">
+        <div class="header-category">사료로 만나는 5·18 민주화운동 인터랙티브 연표</div>
+        <div class="header-author">제작: 박대훈(인천초은고)</div>
+      </div>
       <h1 class="header-title">1980년 5월, 열흘의 기억</h1>
       <p class="header-desc">
         1980년 5월 17일 부터 5월 27일 까지의 주요 전개 상황과 사료 기록
