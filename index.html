@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1980년 5월, 열흘의 기억 — 구술사와 사료로 만나는 5·18 민주화운동</title>
+  <style>
+    :root {
+      --header-bg: #1e3a53;
+      --header-deep: #15293b;
+      --page-bg: #f4eee1;
+      --card-bg: #ffffff;
+      --accent-wine: #882233;
+      --accent-wine-hover: #6f1928;
+      --accent-wine-soft: #fdf2f4;
+      --text-main: #1f2937;
+      --text-muted: #5b6472;
+      --border-color: #d6dce5;
+      --border-soft: #e7ebf0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. 상단 네이비 헤더 섹션 */
+    .top-header {
+      background: linear-gradient(160deg, var(--header-bg) 0%, var(--header-deep) 100%);
+      color: #ffffff;
+      padding: 48px 24px 52px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header-category {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-title {
+      font-size: 35px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.9px;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .header-desc {
+      font-size: 15px;
+      font-weight: 400;
+      color: #e2e8f0;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* 2. 메인 컨테이너 */
+    .main-container {
+      max-width: 980px;
+      margin: -24px auto 64px auto;
+      padding: 0 16px;
+    }
+
+    /* 3. 컨트롤 패널 (검색 및 날짜 선택 바) */
+    .control-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1 1 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--header-bg);
+      box-shadow: 0 0 0 3px rgba(30, 58, 83, 0.12);
+    }
+
+    .btn-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      height: 42px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: #eef2f6;
+      color: #0f172a;
+      border-color: #b8c2d0;
+    }
+
+    .btn-action.is-selected {
+      background: var(--header-bg);
+      color: #ffffff;
+      border-color: var(--header-bg);
+    }
+
+    /* 4. 날짜 버튼 바 (17일 토 ~ 27일 화) */
+    .date-row {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(62px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .date-btn {
+      min-width: 62px;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      color: #334155;
+    }
+
+    .date-btn .d-num {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .date-btn .d-day {
+      font-size: 11px;
+      margin-top: 2px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .date-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .date-btn.active {
+      background-color: var(--accent-wine);
+      border-color: var(--accent-wine);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(136, 34, 51, 0.22);
+    }
+
+    .date-btn.active:hover {
+      background-color: var(--accent-wine-hover);
+      border-color: var(--accent-wine-hover);
+    }
+
+    .date-btn.active .d-day {
+      color: #ffe4e9;
+    }
+
+    /* 5. 검색/필터 상태 안내 */
+    .search-alert {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-wine);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #374151;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    /* 6. 시(詩) 인용 카드 — 기울임 없이 선명한 정체(normal)로 표시 */
+    .poem-section {
+      background: #fcfaf6;
+      border: 1px solid #e6dfd3;
+      border-left: 4px solid var(--accent-wine);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .poem-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-wine);
+      margin-bottom: 12px;
+      font-style: normal;
+      letter-spacing: -0.2px;
+    }
+
+    .poem-text {
+      font-size: 15px;
+      font-weight: 400;
+      color: #1f2937;
+      line-height: 1.9;
+      font-style: normal;
+      white-space: pre-line;
+      word-break: keep-all;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    /* 7. 날짜별 타임라인 본문 */
+    .timeline-day {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .day-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .day-main-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.4px;
+    }
+
+    .day-main-weather {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .phase-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 999px;
+    }
+
+    .phase-tag.is-critical {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .time-events {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .time-event-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .event-timestamp {
+      flex: 0 0 62px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-wine);
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event-detail {
+      flex: 1;
+      font-size: 14.5px;
+      color: #1f2937;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .event-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* 도청 최후의 가두방송 하이라이트 박스 */
+    .broadcast-box {
+      margin-top: 10px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid #fecdd3;
+      border-left: 4px solid #e11d48;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.08);
+    }
+
+    .broadcast-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #be123c;
+      letter-spacing: -0.2px;
+      margin-bottom: 6px;
+    }
+
+    .broadcast-label::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #e11d48;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.24);
+    }
+
+    .broadcast-quote {
+      font-size: 15px;
+      font-weight: 700;
+      color: #9f1239;
+      line-height: 1.75;
+      letter-spacing: -0.2px;
+      word-break: keep-all;
+      font-style: normal;
+    }
+
+    .broadcast-quote .highlight-remember {
+      color: #9f1239;
+      background: rgba(254, 205, 211, 0.75);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .broadcast-speaker-tag {
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #be123c;
+      text-align: right;
+    }
+
+    /* 구술사료 상자 */
+    .oral-history-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: #fcf9f2;
+      border: 1px solid #f2e6cf;
+      border-left: 3px solid #d97706;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      color: #4b2e05;
+      line-height: 1.7;
+      word-break: keep-all;
+      font-style: normal;
+    }
+
+    .oral-history-author {
+      margin-top: 8px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    mark {
+      background-color: #fef08a;
+      color: #111827;
+      padding: 1px 2px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .header-title {
+        font-size: 28px;
+      }
+      .timeline-day {
+        padding: 20px 18px;
+      }
+      .time-event-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .event-timestamp {
+        flex: none;
+      }
+    }
+
+    /* 인쇄 최적화 */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .top-header {
+        background: none;
+        color: #000000;
+        padding: 0 0 16px 0;
+        border-bottom: 2px solid #000000;
+      }
+      .header-desc, .header-category, .header-title {
+        color: #000000;
+      }
+      .main-container {
+        margin: 16px auto;
+        padding: 0;
+      }
+      .control-card, .search-alert {
+        display: none !important;
+      }
+      .timeline-day {
+        border: none;
+        border-bottom: 1px solid #cbd5e1;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 14px 0;
+        page-break-inside: avoid;
+      }
+      .poem-section {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 3px solid #000000;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+      .broadcast-box {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 3px solid #000000;
+        box-shadow: none;
+      }
+      .broadcast-quote {
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 상단 헤더 섹션 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-category">구술사와 사료로 만나는 5·18 민주화운동</div>
+      <h1 class="header-title">1980년 5월, 열흘의 기억</h1>
+      <p class="header-desc">
+        1980년 5월 17일 부터 5월 27일 까지의 주요 전개 상황과 사료 기록
+      </p>
+    </div>
+  </header>
+
+  <!-- 2. 컨트롤 패널 & 타임라인 컨테이너 -->
+  <main class="main-container">
+
+    <!-- 컨트롤 카드 (검색 & 날짜 네비게이션) -->
+    <div class="control-card">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input type="text" id="searchInput" class="search-input" placeholder="시간·인물·장소·사건 검색 (예: 전남도청, 13:00, 대동고, YWCA)">
+        </div>
+        <div class="btn-actions">
+          <button type="button" class="btn-action" id="btnShowAll">전체 날짜 보기</button>
+          <button type="button" class="btn-action" id="btnReset">검색 초기화</button>
+          <button type="button" class="btn-action" onclick="window.print()">인쇄 / PDF</button>
+        </div>
+      </div>
+
+      <div class="date-row" id="dateNav" role="tablist" aria-label="날짜별 연표 선택">
+        <button type="button" class="date-btn" data-date="0517">
+          <span class="d-num">17일</span>
+          <span class="d-day">토</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0518">
+          <span class="d-num">18일</span>
+          <span class="d-day">일</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0519">
+          <span class="d-num">19일</span>
+          <span class="d-day">월</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0520">
+          <span class="d-num">20일</span>
+          <span class="d-day">화</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0521">
+          <span class="d-num">21일</span>
+          <span class="d-day">수</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0522">
+          <span class="d-num">22일</span>
+          <span class="d-day">목</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0523">
+          <span class="d-num">23일</span>
+          <span class="d-day">금</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0524">
+          <span class="d-num">24일</span>
+          <span class="d-day">토</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0525">
+          <span class="d-num">25일</span>
+          <span class="d-day">일</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0526">
+          <span class="d-num">26일</span>
+          <span class="d-day">월</span>
+        </button>
+        <button type="button" class="date-btn" data-date="0527">
+          <span class="d-num">27일</span>
+          <span class="d-day">화</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 검색/필터 상태 안내 -->
+    <div id="searchAlert" class="search-alert" aria-live="polite"></div>
+
+    <!-- 시 1: 김남주 시인 (5월 17일에만 단독 표시) -->
+    <section class="poem-section" id="poemNamju" data-attached-date="0517">
+      <div class="poem-header">● 1980년 5월 17일 : 5월 18일, 항쟁의 시작 — 김남주 「학살1」 중에서</div>
+      <div class="poem-text">오월 어느 날이었다 / 80년 오월 어느 날이었다
+광주 80년 오월 어느 날 밤이었다
+밤 12시 나는 보았다 / 경찰이 전투경찰로 교체되는 것을
+밤 12시 나는 보았다 / 전투경찰이 군인으로 교체되는 것을
+밤 12시 나는 보았다 / 미국 민간인들이 도시를 빠져나가는 것을
+밤 12시 나는 보았다 / 도시로 들어오는 모든 차량들이 차단되는 것을
+아 얼마나 음산한 밤 12시였던가 / 아 얼마나 계획적인 밤 12시였던가</div>
+    </section>
+
+    <!-- 시 2: 김준태 시인 (5월 21일에 노출) -->
+    <section class="poem-section" id="poemJuntae" data-attached-date="0521">
+      <div class="poem-header">● 집단 발포 — 김준태 「아아 광주여! 우리나라의 십자가여!」 부분 발췌</div>
+      <div class="poem-text">아아, 광주여 무등산이여 / 죽음과 죽음 사이에
+피눈물을 흘리는 / 우리들의 영원한 청춘의 도시여
+우리들의 아버지는 어디로 갔나 / 우리들의 어머니는 어디서 쓰러졌나
+우리들의 아들은 / 어디에서 죽어 어디에 파묻혔나
+우리들의 귀여운 딸은 / 또 어디에서 입을 벌린 채 누워있나
+아아, 살아남은 사람들은 / 모두가 죄인처럼 고개를 숙이고 있구나
+살아남은 사람들은 모두가 / 넋을 잃고 밥그릇조차 대하기
+어렵구나 무섭구나 / 무서워 어쩌지도 못하는구나</div>
+    </section>
+
+    <!-- 타임라인 본체 -->
+    <div id="timelineContainer">
+
+      <!-- 5월 17일 -->
+      <article class="timeline-day" data-date="0517">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 17일</span>
+            <span class="day-main-weather">(토, 맑음)</span>
+          </div>
+          <span class="phase-tag">1단계: 항쟁의 시작</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">11:00</span>
+            <div class="event-detail">전군 주요지휘관 회의, ‘비상계엄 전국 확대 방안’ 결의</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">20:25</span>
+            <div class="event-detail">계엄사, 충정작전 지시</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">21:42</span>
+            <div class="event-detail">비상국무회의에서 ‘비상계엄 전국 확대’ 의결</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">23:40</span>
+            <div class="event-detail"><span class="event-badge">계엄확대</span>정부, 5.17 24시를 기해 비상계엄 전국 확대 발표</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 18일 -->
+      <article class="timeline-day" data-date="0518">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 18일</span>
+            <span class="day-main-weather">(일, 맑음)</span>
+          </div>
+          <span class="phase-tag">1단계: 항쟁의 시작</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">01:00</span>
+            <div class="event-detail">7공수여단 688명 전대, 조대, 광주교대 진주, 31사단 전남도내 대학, 중요 시설 배치</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">10:00</span>
+            <div class="event-detail">전남대 정문, 대학생 2백여 명이 7공수부대와 충돌</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">11:00</span>
+            <div class="event-detail">금남로 가톨릭센터 앞, 대학생 5백여 명 연좌시위</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">15:40</span>
+            <div class="event-detail"><span class="event-badge">무자비진압</span>7공수여단 충장로 투입, 무자비한 진압작전 전개(173명 체포)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">21:00</span>
+            <div class="event-detail">광주지역 통행금지</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 19일 -->
+      <article class="timeline-day" data-date="0519">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 19일</span>
+            <span class="day-main-weather">(월, 오후 비)</span>
+          </div>
+          <span class="phase-tag">1단계: 항쟁의 시작</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">03:00</span>
+            <div class="event-detail"><span class="event-badge">최초희생</span>김경철 사망(최초 시민 희생자)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">10:00</span>
+            <div class="event-detail">
+              금남로 시민 집결(108명 연행), 대동고, 중앙여고, 광주일고 등 교내 시위
+              <div class="oral-history-box">
+                “1교시 수업을 전후로 3학년 학생들이 일제히 운동장으로 뛰쳐나갔다. 일부 학생은 저지하는 선생님을 밀치고 1, 2학년 교실을 돌아다니며 ‘우리의 형님, 누나들이 공수들의 총칼에 맞아 죽어가고 있습니다. 우리 고등학생들이 총궐기하여 공수들을 물리칩시다.’ 하고 호소했다. 우리는 스크럼을 짜고 운동장을 돌면서 ‘전두환물러가라’ 등의 구호를 목청껏 외쳤다. 11시경 교문 진출을 시도하는데 공수들이 몰려와서 학교 주변을 포위하고 정문을 완전히 차단하고 있었다. 단체로는 학교를 빠져나갈 수 없다고 판단한 우리는 삼삼오오 짝을 지어서 시내로 나가 시위대열에 합류하게 되었다.”
+                <div class="oral-history-author">— 대동고 이덕준 (5월 19일 오전 10시 상황)</div>
+              </div>
+            </div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">14:00</span>
+            <div class="event-detail">가톨릭센터 앞 시민 5천여 명 집결, 투석 및 화염병 투척</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">16:50</span>
+            <div class="event-detail"><span class="event-badge">최초발포</span>최초 발포, 김영찬(조대부고3년) 총상</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">22:00</span>
+            <div class="event-detail">시위대 북구청, 양동, 역전 파출소 습격, KBS방송국 점거</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 20일 -->
+      <article class="timeline-day" data-date="0520">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 20일</span>
+            <span class="day-main-weather">(화, 오전 비)</span>
+          </div>
+          <span class="phase-tag">1단계: 항쟁의 시작</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">08:00</span>
+            <div class="event-detail"><span class="event-badge">휴교조치</span>전라남도교육위원회 광주 시내 중·고등학교 임시 휴교 조치</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">10:00</span>
+            <div class="event-detail">광주지역 기관장회의, 공수부대 철수 요구</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">15:00</span>
+            <div class="event-detail">금남로 사거리, 시위군중 5천여 명 연좌농성</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">18:00</span>
+            <div class="event-detail"><span class="event-badge">차량시위</span>택시 1백여 대 차량시위, 시위대 2천여 명 동참</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">23:00</span>
+            <div class="event-detail"><span class="event-badge">역전발포</span>광주역 앞 집단 발포, 시민 5명 사망, 시위 군중 10만 명 공방전</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 21일 -->
+      <article class="timeline-day" data-date="0521">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 21일</span>
+            <span class="day-main-weather">(수, 부처님 오신 날, 맑음)</span>
+          </div>
+          <span class="phase-tag is-critical">2단계: 집단 발포</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">01:30</span>
+            <div class="event-detail">KBS 방화, 광주세무서 방화</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">04:00</span>
+            <div class="event-detail">시위대 광주역의 시신 2구를 리어카에 싣고 금남로로 이동</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">10:00</span>
+            <div class="event-detail">전남대 정문 시위대 4만여 명 운집</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">13:00</span>
+            <div class="event-detail"><span class="event-badge">도청발포</span>도청 앞 애국가 방송과 함께 집단 발포</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">16:35</span>
+            <div class="event-detail">국방부장관 회의, 계엄군 외곽 철수 및 자위권 발동 결정, 주요 재래시장(대인시장, 양동시장, 남광주시장 등)에서 주먹밥 등장</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">20:00</span>
+            <div class="event-detail"><span class="event-badge">시민군</span>시민군, 전남도청 장악</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 22일 -->
+      <article class="timeline-day" data-date="0522">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 22일</span>
+            <span class="day-main-weather">(목, 맑음)</span>
+          </div>
+          <span class="phase-tag">3단계: 해방 광주, 고립 광주</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">11:00</span>
+            <div class="event-detail">외곽도로 완전 봉쇄, 고속도로 봉쇄</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">11:25</span>
+            <div class="event-detail"><span class="event-badge">헌혈행렬</span>적십자병원 헌혈 차량, 헌혈 호소 운행 (5월 30일까지 650여 명 자발적 헌혈 참가)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">12:00</span>
+            <div class="event-detail">도청 옥상, 태극기가 검은 리본과 함께 반기로 게양</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">13:30</span>
+            <div class="event-detail">시민수습대책위 상무대 계엄분소 방문, 7개 항의 수습안 전달</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">17:00</span>
+            <div class="event-detail">도청 앞 시민궐기대회</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 23일 -->
+      <article class="timeline-day" data-date="0523">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 23일</span>
+            <span class="day-main-weather">(금, 맑고 한때 흐림)</span>
+          </div>
+          <span class="phase-tag">3단계: 해방 광주, 고립 광주</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">08:00</span>
+            <div class="event-detail">
+              학생, 시민 금남로 청소, 상점 영업 개시
+              <div class="oral-history-box">
+                “다음날(23일) 나는 양서조합 식구들의 소식도 궁금하고 돌아가는 상황도 알아볼 겸 YWCA로 나갔다. 2층 양서조합에 가보니 몇몇 어른들과 대학생 선배들이 먼저 나와 있으면서 한편에서는 시민궐기대회를 준비하고, 다른 쪽에서는 시국에 관한 전반적인 내용을 검토, 분석하고 있었다. 안부를 묻는 몇 마디가 끝나자 현주 누나가 나더러 할 일이 많으니 강당으로 가보라고 했다. 그때부터 나는 신협에 근무하는 용준이 형과 송백회의 어떤 누나가 작성한 대자보를 들고 나가, 시내 곳곳의 담과 전봇대에 붙였다 … 26일 오후 다섯 시쯤 계엄군의 광주진압설이 점점 사실화되어 갔다. 우리는 끝까지 광주를 지키자는 생각에 도청으로 가서 총기를 받고 사용방법을 교육받았다.”
+                <div class="oral-history-author">— 김향현, “YWCA 최후항전”</div>
+              </div>
+            </div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">14:00</span>
+            <div class="event-detail"><span class="event-badge">민간학살</span>주남마을의 공수부대, 미니버스에 총격 15명 사망</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">15:00</span>
+            <div class="event-detail">1차 민주수호 범시민궐기대회(15만 참석), 계엄사 경고 전단 살포</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">16:00</span>
+            <div class="event-detail">계엄군 봉쇄지역 교대 및 재배치</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 24일 -->
+      <article class="timeline-day" data-date="0524">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 24일</span>
+            <span class="day-main-weather">(토, 오후 비)</span>
+          </div>
+          <span class="phase-tag">3단계: 해방 광주, 고립 광주</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">13:30</span>
+            <div class="event-detail"><span class="event-badge">민간학살</span>11공수여단 원제마을 저수지에서 무차별 사격(중학생 등 2명 사망)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">15:00</span>
+            <div class="event-detail">2차 민주수호 범시민궐기대회(도청 앞)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">20:30</span>
+            <div class="event-detail">도청 지하 무기고에서 군 폭약전문가 뇌관 제거</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 25일 -->
+      <article class="timeline-day" data-date="0525">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 25일</span>
+            <span class="day-main-weather">(일, 비)</span>
+          </div>
+          <span class="phase-tag">3단계: 해방 광주, 고립 광주</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">04:00</span>
+            <div class="event-detail">상무충정작전(광주재진입 작전) 지침 준비 지시(계엄사령관)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">08:00</span>
+            <div class="event-detail">도청 내 ‘독침사건’, 계엄당국 프락치 침투로 교란</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">15:00</span>
+            <div class="event-detail">
+              3차 민주수호 범시민궐기대회 (5만여 명 참석)
+              <div class="oral-history-box">
+                “먼저 이 고장과 민주주의를 수호하기 위해 피를 흘리며 싸우다 목숨을 바친 시민, 학생들의 명복을 빕니다.<br><br>
+                우리는 왜 총을 들 수밖에 없었는가? 그 대답은 너무나 간단합니다. 너무나 무자비한 만행을 더 이상 보고 있을 수만 없어서 너도 나도 총을 들고 나섰던 것입니다. 본인이 알기로는 우리 학생들과 시민들은 과도 정부의 중대발표와 또 자제하고 관망하라는 말을 듣고 학생들은 17일부터 학업에, 시민들은 생업에 종사하고 있었습니다.<br><br>
+                그러나 정부당국에서는 17일 야간에 계엄령을 확대 선포하고 일부 학생과 민주인사, 정치인을 도무지 믿을 수 없는 구실로 불법 연행했습니다. 이에 우리 시민 모두는 의아해 했습니다. 또한 18일 아침에 각 학교에 공수부대를 투입하고 이에 반발하는 학생들에게 대검을 꽂고 ‘돌격, 앞으로’를 감행하였고, 이에 우리 학생들은 다시 거리로 뛰쳐나와 정부당국의 불법처사를 규탄하였던 것입니다.<br><br>
+                그러나, 아! 이럴 수가 있단 말입니까? 계엄당국은 18일 오후부터 공수부대를 대량 투입하여 시내 곳곳에서 학생, 젊은이들에게 무차별 살상을 자행하였으니! 아! 설마, 설마! 설마 했던 일들이 벌어졌으니, 우리의 부모형제들이 무참히 대검에 찔리고, 귀를 잘리고, 연약한 아녀자들이 젖가슴을 잘리우고 차마 입으로 말할 수 없는 무자비하고도 잔인한 만행이 저질러졌습니다. 또한 나중에 알고 보니 군 당국은 계획적으로 경상도 출신 제7공수병들로 구성하여 이들에게 지역감정을 충동질하였으며, 더구나 이놈들은 3일씩이나 굶기고 더군다나 술과 흥분제를 복용시켰다 합니다.<br><br>
+                시민 여러분!<br>
+                너무나 경악스런 또 하나의 사실은 20일 밤부터 계엄당국은 발포명령을 내려 무차별 발포를 시작했다는 것입니다. 이 고장을 지키고자 이 자리에 모이신 민주시민 여러분! 그런 상황에서 우리가 할 수 있는 일이 무엇이겠습니까? 우리가 어떻게 해야 되겠습니까? 묻고 싶습니다. 우리는 더 이상 당할 수만은 없었습니다. 그래서 우리는 이 고장을 지키고 우리 부모형제를 지키고자 손에 손에 총을 들었던 것입니다. 그런데도 정부와 언론에서는 계속 불순배, 폭도로 몰고 있습니다.<br><br>
+                여러분!<br>
+                잔인무도한 만행을 일삼았던 계엄군이 폭돕니까? 이 고장을 지키겠다고 나선 우리 시민군이 폭돕니까? 아닙니다. 그런데도 당국에서는 계속 허위날조, 유포하는 데 혈안이 되어 있습니다. 시민 여러분! 우리 시민군은 온갖 방해에도 불구하고 여러분의 안전을 끝까지 지킬 것입니다. 또한 협상이 올바른 방향대로 진행되면 우리는 즉각 총을 놓겠습니다. 일부에서는 우리 시민군에 대해 오해가 많은 것 같습니다.<br><br>
+                민주시민 여러분! 우리 시민군을 절대 믿어 주시고 적극 협조해 주시기 바랍니다. 감사합니다.”
+                <div class="oral-history-author">— 1980년 5월 25일 시민군일동 (「우리는 왜 총을 들 수밖에 없었는가」)</div>
+              </div>
+            </div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">22:00</span>
+            <div class="event-detail"><span class="event-badge">지도부결성</span>항쟁지도부 ‘민주투쟁위원회’ 결성(위원장 김종배, 부위원장 허규정·정상용, 대변인 윤상원, 상황실장 박남선 등)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 26일 -->
+      <article class="timeline-day" data-date="0526">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 26일</span>
+            <span class="day-main-weather">(월, 아침 비)</span>
+          </div>
+          <span class="phase-tag">3단계: 해방 광주, 고립 광주</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">04:00</span>
+            <div class="event-detail">계엄군 외곽봉쇄선 압박 탱크 진입, 화정동 농촌진흥원 앞 진출</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">08:00</span>
+            <div class="event-detail"><span class="event-badge">죽음의행진</span>‘죽음의 행진’(시민수습대책위원, 화정동까지 행진)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">11:30</span>
+            <div class="event-detail">4차 민주수호 범시민궐기대회(「80만 민주시민의 결의」채택)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">15:00</span>
+            <div class="event-detail">5차 민주수호 범시민궐기대회(‘시민행동강령’ 채택, 계엄군 만행 규탄)</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">18:00</span>
+            <div class="event-detail">항쟁지도부 마지막 합동회의(도청, 학생 및 여성 귀가 조치)</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5월 27일 -->
+      <article class="timeline-day" data-date="0527">
+        <div class="day-heading">
+          <div>
+            <span class="day-main-title">5월 27일</span>
+            <span class="day-main-weather">(화, 맑음)</span>
+          </div>
+          <span class="phase-tag is-critical">4단계: 5.27 새벽 도청</span>
+        </div>
+        <div class="time-events">
+          <div class="time-event-row">
+            <span class="event-timestamp">01:30</span>
+            <div class="event-detail">공수특공대 이동</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">03:50</span>
+            <div class="event-detail">
+              <span class="event-badge">최후방송</span>도청 스피커 최후의 가두방송
+              <div class="broadcast-box">
+                <div class="broadcast-label">전남도청 옥상 스피커 가두방송</div>
+                <div class="broadcast-quote">
+                  “계엄군이 쳐들어옵니다. <span class="highlight-remember">시민 여러분, 우리를 잊지 말아주십시오.</span> 우리는 최후까지 싸울 것입니다.”
+                </div>
+                <div class="broadcast-speaker-tag">— 박영순(당시 송원전문대 2학년) 구술 기록</div>
+              </div>
+            </div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">04:00</span>
+            <div class="event-detail"><span class="event-badge">도청함락</span>3공수여단 특공대 도청 포위, 침투 공격, 무차별 사격, 윤상원, 문재학 등 항전 중 사망</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">05:10</span>
+            <div class="event-detail">3공수여단 도청 진압작전 종료</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">09:00</span>
+            <div class="event-detail">시내전화 통화 재개, 공무원 근무지 복귀 지시</div>
+          </div>
+          <div class="time-event-row">
+            <span class="event-timestamp">09:30</span>
+            <div class="event-detail">도청 직원 출근</div>
+          </div>
+        </div>
+
+        <!-- 5월 27일 닫는 시: 임을 위한 행진곡 -->
+        <div class="poem-section" id="poemMarch" style="margin-top: 24px; margin-bottom: 0;">
+          <div class="poem-header">● 임을 위한 행진곡</div>
+          <div class="poem-text">사랑도 명예도 이름도 남김없이
+한평생 나가자던 뜨거운 맹세
+동지는 간데없고 깃발만 나부껴
+새날이 올 때까지 흔들리지 말자
+세월은 흘러가도 산천은 안다
+깨어나서 외치는 뜨거운 함성
+앞서서 나가니 산자여 따르라
+앞서서 나가니 산자여 따르라
+
+— 백기완 시 / 김종률 작곡</div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let currentSelectedDate = '0517';
+
+      const searchInput = document.getElementById('searchInput');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const btnReset = document.getElementById('btnReset');
+      const dateButtons = Array.from(document.querySelectorAll('.date-btn'));
+      const timelineDays = Array.from(document.querySelectorAll('.timeline-day'));
+      const searchAlert = document.getElementById('searchAlert');
+      const poemNamju = document.getElementById('poemNamju');
+      const poemJuntae = document.getElementById('poemJuntae');
+
+      // 각 사건 항목의 원본 HTML 보관
+      const originalRowHtml = new Map();
+      document.querySelectorAll('.time-event-row').forEach((row, index) => {
+        const detailEl = row.querySelector('.event-detail');
+        if (detailEl) {
+          originalRowHtml.set(index, detailEl.innerHTML);
+        }
+      });
+
+      function syncButtonStates() {
+        dateButtons.forEach((btn) => {
+          const isMatch = currentSelectedDate !== 'ALL' && btn.dataset.date === currentSelectedDate;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+        });
+        btnShowAll.classList.toggle('is-selected', currentSelectedDate === 'ALL');
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function highlightMatches(container, query) {
+        if (!query) return;
+        const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        const targets = [];
+
+        let currentNode;
+        while ((currentNode = walker.nextNode())) {
+          const parentTag = currentNode.parentElement ? currentNode.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE' || parentTag === 'MARK') continue;
+          if (currentNode.nodeValue && currentNode.nodeValue.toLowerCase().includes(query)) {
+            targets.push(currentNode);
+          }
+        }
+
+        targets.forEach((textNode) => {
+          const wrapper = document.createElement('span');
+          wrapper.innerHTML = textNode.nodeValue.replace(regex, '<mark>$1</mark>');
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(wrapper, textNode);
+          }
+        });
+      }
+
+      function updatePoemVisibility(hasQuery) {
+        if (hasQuery) {
+          poemNamju.style.display = 'none';
+          poemJuntae.style.display = 'none';
+          return;
+        }
+
+        const showNamju = currentSelectedDate === '0517' || currentSelectedDate === 'ALL';
+        const showJuntae = currentSelectedDate === '0521' || currentSelectedDate === 'ALL';
+
+        poemNamju.style.display = showNamju ? 'block' : 'none';
+        poemJuntae.style.display = showJuntae ? 'block' : 'none';
+      }
+
+      function applyFilterAndSearch() {
+        const rawQuery = searchInput.value.trim();
+        const query = rawQuery.toLowerCase();
+        const hasQuery = query.length > 0;
+        let matchedRowsCount = 0;
+        let visibleDaysCount = 0;
+
+        // 원본 HTML 복원
+        document.querySelectorAll('.time-event-row').forEach((row, index) => {
+          const detailEl = row.querySelector('.event-detail');
+          if (detailEl && originalRowHtml.has(index)) {
+            detailEl.innerHTML = originalRowHtml.get(index);
+          }
+        });
+
+        timelineDays.forEach((dayEl) => {
+          const dayDate = dayEl.dataset.date;
+          const dateMatches = currentSelectedDate === 'ALL' || currentSelectedDate === dayDate;
+          const rows = Array.from(dayEl.querySelectorAll('.time-event-row'));
+          let dayMatchedRows = 0;
+
+          rows.forEach((row) => {
+            const timeText = (row.querySelector('.event-timestamp')?.textContent || '').toLowerCase();
+            const detailEl = row.querySelector('.event-detail');
+            const detailText = (detailEl?.textContent || '').toLowerCase();
+
+            const searchMatches = !hasQuery || timeText.includes(query) || detailText.includes(query);
+            const showRow = dateMatches && searchMatches;
+
+            row.style.display = showRow ? 'flex' : 'none';
+
+            if (showRow) {
+              dayMatchedRows++;
+              matchedRowsCount++;
+              if (hasQuery && detailEl) {
+                highlightMatches(detailEl, rawQuery);
+              }
+            }
+          });
+
+          const showDay = dateMatches && (!hasQuery || dayMatchedRows > 0);
+          dayEl.style.display = showDay ? 'block' : 'none';
+          if (showDay) visibleDaysCount++;
+        });
+
+        updatePoemVisibility(hasQuery);
+        syncButtonStates();
+
+        if (hasQuery) {
+          const scopeLabel = currentSelectedDate === 'ALL'
+            ? '전체 기간'
+            : `${currentSelectedDate.slice(0, 2).replace(/^0/, '')}월 ${currentSelectedDate.slice(2)}일`;
+          searchAlert.style.display = 'block';
+          searchAlert.innerHTML = `<strong>${escapeHtml(scopeLabel)}</strong>에서 <strong>“${escapeHtml(rawQuery)}”</strong> 검색 결과 <strong>${matchedRowsCount}</strong>건이 표시됩니다.`;
+        } else {
+          searchAlert.style.display = 'none';
+          searchAlert.innerHTML = '';
+        }
+      }
+
+      // 날짜 버튼 클릭 핸들러 (검색어가 있어도 현재 선택한 날짜와 함께 적용)
+      dateButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentSelectedDate = btn.dataset.date;
+          applyFilterAndSearch();
+        });
+      });
+
+      // 전체 날짜 보기
+      btnShowAll.addEventListener('click', () => {
+        currentSelectedDate = 'ALL';
+        applyFilterAndSearch();
+      });
+
+      // 검색 초기화 (검색어만 지우고 현재 선택 날짜는 유지하되, 빈 상태면 17일 기본값 유지)
+      btnReset.addEventListener('click', () => {
+        searchInput.value = '';
+        if (currentSelectedDate === 'ALL') {
+          currentSelectedDate = '0517';
+        }
+        applyFilterAndSearch();
+        searchInput.focus();
+      });
+
+      // 실시간 검색 입력
+      searchInput.addEventListener('input', applyFilterAndSearch);
+
+      // 초기 렌더링
+      applyFilterAndSearch();
+    })();
+  </script>
+</body>
+</html>
