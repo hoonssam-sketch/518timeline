@@ -625,6 +625,12 @@ html{scroll-behavior:smooth}body{font-size:17px;line-height:1.75}
 .term-footnote-mark{font-weight:800;color:#30475c}
 @media print{.term-footnote{background:#fff!important;border-left:2pt solid #555!important;font-size:9pt!important;padding:5px 9px!important;break-inside:avoid;page-break-inside:avoid}}
 </style>
+<style>
+/* 상단 안내 범례: 기존 글자색을 유지하고 배경색만 유형별로 구분 */
+.legend .legend-item--event { background-color: #fce5e8; border-color: #efbcc4; }
+.legend .legend-item--source { background-color: #fff1be; border-color: #f1d879; }
+.legend .legend-item--question { background-color: #dff1fb; border-color: #a8d5ee; }
+</style>
 </head>
 <body>
 <!-- 1. 상단 헤더 섹션 -->
@@ -698,7 +704,7 @@ html{scroll-behavior:smooth}body{font-size:17px;line-height:1.75}
 <span class="d-day">화</span>
 </button>
 </div><div class="quickbar"><div aria-live="polite" class="summaryline" id="viewSummary" role="status">날짜를 선택해 사건을 살펴보세요.</div><div class="day-tools"><button class="navbtn" id="prevDay" type="button">← 이전 날</button><button class="navbtn" id="nextDay" type="button">다음 날 →</button></div></div>
-</div><div aria-label="읽기 안내" class="legend"><span class="legend-item">● 붉은 표식: 주요 사건</span><span class="legend-item">▤ 사료: 클릭하여 원문 읽기</span><span class="legend-item">? 생각을 여는 질문: 탐구·토론의 출발점</span></div><div class="preserve-note"><p><strong>이용 안내</strong> · 날짜를 선택하면 그날의 사건이 표시됩니다. 여러 날짜를 함께 살피려면 ‘전체 날짜 보기’를 누르세요. 인물·장소·사건명은 검색창에서 찾을 수 있으며, 인쇄할 때는 전체 연표와 접힌 사료가 함께 출력됩니다.</p><p><strong>자료 안내</strong> · 연표의 사건 서술과 인용문은 제공된 자료를 바탕으로 구성했습니다. 인용 자료에 담긴 주장과 사건의 시각·인명·수치는 원자료 및 신뢰할 만한 사료와 대조해 활용해 주세요. ‘생각을 여는 질문’은 수업·토론을 위한 제안입니다.</p></div>
+</div><div aria-label="읽기 안내" class="legend"><span class="legend-item legend-item--event">● 붉은 표식: 주요 사건</span><span class="legend-item legend-item--source">▤ 사료: 클릭하여 원문 읽기</span><span class="legend-item legend-item--question">? 생각을 여는 질문: 탐구·토론의 출발점</span></div><div class="preserve-note"><p><strong>이용 안내</strong> · 날짜를 선택하면 그날의 사건이 표시됩니다. 여러 날짜를 함께 살피려면 ‘전체 날짜 보기’를 누르세요. 인물·장소·사건명은 검색창에서 찾을 수 있으며, 인쇄할 때는 전체 연표와 접힌 사료가 함께 출력됩니다.</p><p><strong>자료 안내</strong> · 연표의 사건 서술과 인용문은 제공된 자료를 바탕으로 구성했습니다. 인용 자료에 담긴 주장과 사건의 시각·인명·수치는 원자료 및 신뢰할 만한 사료와 대조해 활용해 주세요. ‘생각을 여는 질문’은 수업·토론을 위한 제안입니다.</p></div>
 <!-- 검색/필터 상태 안내 -->
 <div aria-live="polite" class="search-alert" id="searchAlert"></div>
 <!-- 시 1: 김남주 시인 (5월 17일에만 단독 표시) -->
